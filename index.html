@@ -1,0 +1,960 @@
+html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nomina Creative - Event Organizer Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* VARIABEL & RESET */
+        :root {
+            --primary: #ff3e78;
+            --secondary: #2d00f7;
+            --dark: #0f0a30;
+            --light: #f8f9ff;
+            --accent: #00e5ff;
+            --transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a1039 100%);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+            perspective: 1000px;
+        }
+        
+        /* NAVIGASI 3D */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transform-style: preserve-3d;
+            transform: translateZ(50px);
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--light);
+            position: relative;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+        
+        .logo span {
+            color: var(--accent);
+            -webkit-text-fill-color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* HERO SECTION - PARALLAX EFFECT */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 0 8%;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            transform: translateZ(100px);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 6.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(255, 62, 120, 0.2);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(255, 62, 120, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .cta-button:hover::before {
+            opacity: 1;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 62, 120, 0.6);
+        }
+        
+        /* PARTICLE BACKGROUND */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        
+        /* SECTION STYLE */
+        section {
+            padding: 120px 8%;
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+            transform: translateZ(50px);
+        }
+        
+        .section-header h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 10px;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+        
+        /* LAYANAN - KARTU 3D */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px) translateZ(20px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .service-card p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+        
+        /* PORTFOLIO - SLIDER 3D */
+        .portfolio-slider {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            margin-top: 50px;
+        }
+        
+        .slider-container {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        
+        .slider-item {
+            flex: 1;
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            transform-style: preserve-3d;
+        }
+        
+        .slider-content {
+            flex: 1;
+            transform: translateZ(80px);
+        }
+        
+        .slider-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .slider-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .slider-image {
+            flex: 1;
+            height: 80%;
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            transform: translateZ(50px) rotateY(-5deg);
+            transition: var(--transition);
+        }
+        
+        .slider-nav {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 10;
+        }
+        
+        .slider-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .slider-dot.active {
+            background: var(--accent);
+            transform: scale(1.3);
+        }
+        
+        /* KONTAK - FORM NEON */
+        .contact {
+            background: linear-gradient(45deg, rgba(45, 0, 247, 0.1), rgba(255, 62, 120, 0.1));
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            margin: 100px 0;
+        }
+        
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            z-index: -1;
+            filter: blur(20px);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .contact-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+        
+        .contact-text h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .contact-form .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 18px 25px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.12);
+        }
+        
+        .contact-form textarea {
+            height: 150px;
+            resize: none;
+        }
+        
+        /* FOOTER - GLITCH EFFECT */
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 70px 8% 30px;
+            position: relative;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-logo::after {
+            content: 'Nomina Creative';
+            position: absolute;
+            top: 0;
+            left: 0;
+            color: var(--primary);
+            clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+            animation: glitch 2s infinite;
+        }
+        
+        @keyframes glitch {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(-3px); }
+            40% { transform: translateX(3px); }
+            60% { transform: translateX(-3px); }
+            80% { transform: translateX(3px); }
+            100% { transform: translateX(0); }
+        }
+        
+        .footer p {
+            font-size: 1.1rem;
+            opacity: 0.7;
+            line-height: 1.8;
+            max-width: 400px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.3rem;
+            transition: var(--transition);
+            color: var(--light);
+        }
+        
+        .social-icon:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .footer h4 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer h4::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            transition: var(--transition);
+            opacity: 0.8;
+            font-size: 1.1rem;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.1rem;
+            opacity: 0.7;
+        }
+        
+        /* ANIMASI SCROLL */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* RESPONSIVITAS */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 5rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 20px 5%;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .slider-item {
+                flex-direction: column;
+                padding: 30px;
+            }
+            
+            .slider-image {
+                width: 100%;
+                margin-top: 30px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar 3D -->
+    <nav class="navbar">
+        <a href="#" class="logo">NOMINA<span>CREATIVE</span></a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#services">Layanan</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#about">Tentang</a>
+            <a href="#contact">Kontak</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div id="particles-js"></div>
+        <div class="hero-content">
+            <h1>MENCIPTAKAN PENGALAMAN TAK TERLUPAKAN</h1>
+            <p>Nomina Creative menghadirkan acara spektakuler dengan desain inovatif dan eksekusi sempurna. Kami mengubah visi Anda menjadi kenyataan yang memukau.</p>
+            <a href="#contact" class="cta-button">Mulai Proyek Anda</a>
+        </div>
+    </section>
+
+    <!-- Layanan -->
+    <section id="services">
+        <div class="section-header animate-on-scroll">
+            <h2>Layanan Premium</h2>
+            <p>Kami menawarkan solusi lengkap untuk setiap kebutuhan acara Anda, dari konsep hingga eksekusi sempurna.</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card animate-on-scroll">
+                <div class="service-icon">
+                    <i class="fas fa-glass-cheers"></i>
+                </div>
+                <h3>Perusahaan & Galas</h3>
+                <p>Acara perusahaan yang elegan dengan perencanaan detail dan eksekusi tanpa cacat untuk kesan profesional yang mendalam.</p>
+            </div>
+            
+            <div class="service-card animate-on-scroll">
+                <div class="service-icon">
+                    <i class="fas fa-ring"></i>
+                </div>
+                <h3>Pernikahan Eksklusif</h3>
+                <p>Pernikahan impian dengan sentuhan personal, desain unik, dan koordinasi sempurna untuk hari spesial Anda.</p>
+            </div>
+            
+            <div class="service-card animate-on-scroll">
+                <div class="service-icon">
+                    <i class="fas fa-music"></i>
+                </div>
+                <h3>Konser & Festival</h3>
+                <p>Produksi acara musik berskala besar dengan pengalaman audiovisual imersif dan manajemen kerumunan profesional.</p>
+            </div>
+            
+            <div class="service-card animate-on-scroll">
+                <div class="service-icon">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <h3>Peluncuran Produk</h3>
+                <p>Strategi kreatif untuk peluncuran produk yang viral dengan pengalaman interaktif dan jangkauan media maksimal.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Slider -->
+    <section id="portfolio" style="background: rgba(0,0,0,0.3);">
+        <div class="section-header animate-on-scroll">
+            <h2>Karya Spektakuler</h2>
+            <p>Bukti keahlian kami dalam menciptakan pengalaman yang tak terlupakan dan berdampak.</p>
+        </div>
+        
+        <div class="portfolio-slider">
+            <div class="slider-container">
+                <div class="slider-item">
+                    <div class="slider-content">
+                        <h3>Galaxy Tech Conference 2023</h3>
+                        <p>Konferensi teknologi futuristik dengan 5.000 peserta, instalasi interaktif, dan keynote speaker kelas dunia. Kami menciptakan lingkungan imersif dengan teknologi AR dan panggung holografik.</p>
+                        <ul>
+                            <li>+120% keterlibatan peserta</li>
+                            <li>Viral di media sosial dengan 2.5M+ jangkauan</li>
+                            <li>Pengalaman teknologi mutakhir</li>
+                        </ul>
+                    </div>
+                    <div class="slider-image" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');"></div>
+                </div>
+                
+                <div class="slider-item">
+                    <div class="slider-content">
+                        <h3>Oceanic Luxury Wedding</h3>
+                        <p>Pernikahan mewah bertema bawah laut di resor privat dengan dekorasi kristal dan air yang memukau. Desain khusus yang menciptakan ilusi berada di dasar samudera dengan proyeksi mapping canggih.</p>
+                        <ul>
+                            <li>Desain kustom 360° immersive</li>
+                            <li>Pengalaman kuliner bintang 5</li>
+                            <li>Koordinasi 200+ vendor</li>
+                        </ul>
+                    </div>
+                    <div class="slider-image" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');"></div>
+                </div>
+                
+                <div class="slider-item">
+                    <div class="slider-content">
+                        <h3>Neon Music Festival</h3>
+                        <p>Festival musik elektronik dengan tema neon futuristik yang menarik 20.000 pengunjung. Instalasi cahaya spektakuler, panggung multi-level, dan zona interaktif dengan teknologi terkini.</p>
+                        <ul>
+                            <li>30+ artis internasional</li>
+                            <li>5 panggung dengan desain unik</li>
+                            <li>Zona VR dan interaktif</li>
+                        </ul>
+                    </div>
+                    <div class="slider-image" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');"></div>
+                </div>
+            </div>
+            
+            <div class="slider-nav">
+                <div class="slider-dot active"></div>
+                <div class="slider-dot"></div>
+                <div class="slider-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="contact">
+        <div class="contact">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Mari Ciptakan Sesuatu Luar Biasa</h3>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Lokasi Kami</h4>
+                            <p>Jl. Sudirman No. 88, Jakarta Selatan</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Telepon</h4>
+                            <p>+62 21 8888 7777</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p>hello@nominacreative.id</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <input type="text" placeholder="Nama Anda" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="email" placeholder="Email Anda" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="text" placeholder="Jenis Acara">
+                        </div>
+                        
+                        <div class="form-group">
+                            <textarea placeholder="Ceritakan visi Anda..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="cta-button">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="footer-logo">NOMINA CREATIVE</div>
+                <p>Nomina Creative adalah perusahaan event organizer premium yang berfokus pada penciptaan pengalaman tak terlupakan melalui desain inovatif dan eksekusi sempurna.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links-group">
+                <h4>Navigasi</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Layanan</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links-group">
+                <h4>Layanan</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Acara Perusahaan</a></li>
+                    <li><a href="#">Pernikahan Eksklusif</a></li>
+                    <li><a href="#">Konser & Festival</a></li>
+                    <li><a href="#">Peluncuran Produk</a></li>
+                    <li><a href="#">Acara Virtual</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links-group">
+                <h4>Dukungan</h4>
+                <ul class="footer-links">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Syarat & Ketentuan</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                    <li><a href="#">Karir</a></li>
+                    <li><a href="#">Mitra</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Nomina Creative. Hak Cipta Dilindungi. Desain dengan ❤️ di Jakarta</p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Inisialisasi Particles.js
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#00e5ff" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 4, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#ff3e78",
+                    opacity: 0.3,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            },
+            retina_detect: true
+        });
+        
+        // Animasi Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Slider Portfolio
+        const sliderContainer = document.querySelector('.slider-container');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            sliderContainer.style.transform = `translateX(-${index * 100}%)`;
+            
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            
+            currentSlide = index;
+        }
+        
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => showSlide(i));
+        });
+        
+        // Auto slide
+        setInterval(() => {
+            let nextSlide = (currentSlide + 1) % dots.length;
+            showSlide(nextSlide);
+        }, 5000);
+        
+        // Efek Parallax pada Scroll
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const navbar = document.querySelector('.navbar');
+            const heroContent = document.querySelector('.hero-content');
+            
+            navbar.style.transform = `translateZ(${Math.min(50, scrollY * 0.2)}px)`;
+            
+            if (heroContent) {
+                heroContent.style.transform = `translateZ(${Math.max(0, 100 - scrollY * 0.1)}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
